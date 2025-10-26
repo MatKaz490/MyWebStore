@@ -1,0 +1,6 @@
+﻿**/bin/
+**/obj/
+publish/
+WebStore.Web/wwwroot/
+webstore-client/node_modules/
+webstore-client/dist/

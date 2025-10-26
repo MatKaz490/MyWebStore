@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ClientDir>..\webstore-client</ClientDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebStore.Model\WebStore.Model.csproj" />
+    <ProjectReference Include="..\WebStore.DAL\WebStore.DAL.csproj" />
+    <ProjectReference Include="..\WebStore.Services\WebStore.Services.csproj" />
+    <ProjectReference Include="..\WebStore.ViewModels\WebStore.ViewModels.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <Target Name="BuildClient" BeforeTargets="Publish">
+    <Exec Command="npm ci" WorkingDirectory="$(ClientDir)" />
+    <Exec Command="npm run build" WorkingDirectory="$(ClientDir)" />
+    <ItemGroup><ClientDist Include="$(ClientDir)\dist\**\*.*" /></ItemGroup>
+    <RemoveDir Directories="wwwroot" />
+    <MakeDir Directories="wwwroot" />
+    <Copy SourceFiles="@(ClientDist)" DestinationFiles="@(ClientDist -> 'wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>
